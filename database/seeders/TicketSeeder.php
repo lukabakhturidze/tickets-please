@@ -17,7 +17,8 @@ class TicketSeeder extends Seeder
         Ticket::factory()->count(12)->for(User::factory()->state([
             "name" => "lukitto",
             "email" => "lukagaziaidze@gmail.com",
-            "password" => "Lukanika123"
+            "password" => "Lukanika123",
+            "is_manager" => true,
         ]))->create();
     }
 }

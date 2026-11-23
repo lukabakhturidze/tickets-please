@@ -1,4 +1,7 @@
 <?php
+use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Foundation\Testing\WithCachedRoutes;
+
 
 /*
 |--------------------------------------------------------------------------
@@ -14,6 +17,10 @@
 pest()->extend(Tests\TestCase::class)
  // ->use(Illuminate\Foundation\Testing\RefreshDatabase::class)
     ->in('Feature');
+
+
+pest()->use(RefreshDatabase::class)->in('Feature');
+pest()->use(WithCachedRoutes::class)->in('Feature');
 
 /*
 |--------------------------------------------------------------------------

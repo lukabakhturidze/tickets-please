@@ -4,6 +4,8 @@ namespace App\Http\Resources;
 
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
+use App\Helpers\Facades\ResourcesHelperFacade;
+
 
 class TicketResource extends JsonResource
 {
@@ -12,24 +14,22 @@ class TicketResource extends JsonResource
         // return parent::toArray($request);
         return [
             "type" => "ticket",
-            "id" => $this -> id,
+            "id" => $this -> whenHas('id'),
             "attributes" => [
-                "title" => $this -> title,
-                "status" => $this -> status,
-                "description" => $this -> when($request -> routeIs('api_v1.tickets.show'), $this -> description),
+                "title" => $this -> whenHas('title'),
+                "status" => $this -> whenHas('status'),
+                "description" => $this -> whenHas('description'),
+                "user_id" => $this -> whenHas('user_id')
             ],
             "relationships" => [
-                "user" => [
-                    "data" => $this -> whenLoaded('user', new UserResource($this->user)),
-                    "links" => [
-                        [
-                            "self" => "to do..."
-                        ]
-                    ]
-                ]
+                "user" => $this -> when(ResourcesHelperFacade::includes('user'), function (){
+                    return[
+                        "data" => new UserResource($this->whenLoaded('user')),
+                    ];
+                })
             ],
             "links" => [
-                "self" => route('api_v1.tickets.index', [], true),
+                "self" => route('api_v1.tickets.show', ["ticket" => $this->id]),
             ],
         ];
     }

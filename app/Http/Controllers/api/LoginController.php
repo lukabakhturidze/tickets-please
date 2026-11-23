@@ -5,6 +5,7 @@ namespace App\Http\Controllers\api;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\LoginRequest;
 use App\Models\User;
+use App\Services\UserAbilitiesService;
 use App\Traits\ApiResponses;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -21,7 +22,7 @@ class LoginController extends Controller
         }
 
         $authenticatedUser = User::where("email", $validated['email'])->first();
-        $authTokenInstance = $authenticatedUser->createToken("token for ".$validated['email']);
+        $authTokenInstance = $authenticatedUser->createToken("token for ".$validated['email'], UserAbilitiesService::getAbilities($authenticatedUser));
         $authTokenPlainText = $authTokenInstance->plainTextToken;
 
 

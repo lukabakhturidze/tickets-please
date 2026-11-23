@@ -15,6 +15,9 @@ return [
 
     'name' => env('APP_NAME', 'Laravel'),
 
+
+    'frontend_base_url' => env('FRONTEND_BASE_URL', 'http://localhost:5500'),
+
     /*
     |--------------------------------------------------------------------------
     | Application Environment

@@ -3,16 +3,27 @@
 namespace App\Models;
 
 // use Illuminate\Contracts\Auth\MustVerifyEmail;
+
+use App\Notifications\VerifyEmailQueued;
+use App\QueryActions\BaseQueryAction;
+use Hamcrest\BaseDescription;
+use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Laravel\Sanctum\HasApiTokens;
+use Illuminate\Database\Eloquent\Attributes\Scope;
+use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Contracts\Auth\CanResetPassword;
+use Illuminate\Auth\Passwords\CanResetPassword as CanResetPasswordTrait;
+use App\Notifications\ResetPasswordQueued;
 
-class User extends Authenticatable
+
+class User extends Authenticatable implements MustVerifyEmail, CanResetPassword
 {
     /** @use HasFactory<\Database\Factories\UserFactory> */
-    use HasFactory, Notifiable, HasApiTokens;
+    use HasFactory, Notifiable, HasApiTokens, CanResetPasswordTrait;
 
     /**
      * The attributes that are mass assignable.
@@ -50,4 +61,20 @@ class User extends Authenticatable
     public function tickets(): HasMany{
         return $this->hasMany(Ticket::class);
     }
+
+    public function sendEmailVerificationNotification(){
+        $this -> notify(new VerifyEmailQueued());
+    }
+
+    public function sendPasswordResetNotification($token)
+    {
+        $this -> notify(new ResetPasswordQueued($token));
+    }
+
+
+    #[Scope]
+    protected function defaultQueryAction(Builder $builder, BaseQueryAction $usersQueryAction){
+        return $usersQueryAction -> apply($builder);
+    }
+
 }

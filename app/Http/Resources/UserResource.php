@@ -12,16 +12,21 @@ class UserResource extends JsonResource
         // return parent::toArray($request);
         return [
             "type" => "user",
-            "id" => $this -> id,
-            
-            $this -> mergeWhen($request->routeIs('api_v1.users.*'), [
-                "attributes" => [
-                    "name" => $this -> name,
-                    "email" => $this -> email,
-                    "email_verified_at" => $this -> email_verified_at,
-                ]
-            ])
-            
+            "id" => $this -> whenHas('id'),
+            "attributes" => [
+                "name" => $this -> whenHas('name'),
+                "email" => $this -> whenHas('email'),
+                "email_verified_at" => $this -> whenHas('email_verified_at'),
+                "is_manager" => $this -> whenHas('is_manager'),
+                "created_at" => $this -> whenHas('created_at'),
+                "updated_at" => $this -> whenHas('updated_at'),
+            ],
+            "relationships" => [
+                "tickets" => TicketResource::collection($this->whenLoaded('tickets'))
+            ],
+            "links" => [
+                "self" => route('api_v1.users.show', ["user" => $this->id]),
+            ]
         ];
     }
 }

@@ -2,6 +2,7 @@
 
 namespace Database\Seeders;
 
+use App\Models\Ticket;
 use App\Models\User;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
@@ -21,8 +22,19 @@ class DatabaseSeeder extends Seeder
         //     'name' => 'Test User',
         //     'email' => 'test@example.com',
         // ]);
+
+
+
+
+
         $this->call([
             TicketSeeder::class,
         ]);
+
+        $users = User::factory()->count(4)->create();
+
+        Ticket::factory()->count(24)->recycle($users)->create();
+
+
     }
 }

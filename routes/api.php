@@ -8,7 +8,7 @@ use Illuminate\Support\Facades\Route;
 // })->middleware('auth:sanctum');
 
 
-Route::post('/login', [LoginController::class, "login"]);
+// Route::post('/login', [LoginController::class, "login"]);
 
 // Route::get('/tickets', [TicketController::class, "index"]);
 // Route::get('/tickets/{ticket}', [TicketController::class, "show"]);
